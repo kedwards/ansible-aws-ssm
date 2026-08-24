@@ -1,0 +1,18 @@
+---
+# SSM connection settings
+ansible_connection: amazon.aws.aws_ssm
+ansible_shell_type: sh
+
+# The plugin's default is 60s, and it covers every wait: session start,
+# terminal prep, and each command's marker. Nothing in [ssh_connection]
+# applies here — that block is the ssh plugin only.
+ansible_aws_ssm_timeout: 180
+
+# SSM Session Manager on these instances is configured with RunAs; the
+# interactive session lands as user "default" (uid 1001, /home/default).
+ansible_user: default
+
+# S3 bucket used by the aws_ssm connection plugin to transfer module
+# payloads/results between the control node and the target instances.
+# Required — without it the connection fails during _init_clients().
+ansible_aws_ssm_bucket_name: rch-ansible-ssm-{{ aws_env }}-{{ aws_region }}

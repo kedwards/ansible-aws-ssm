@@ -1,0 +1,9 @@
+---
+# Pinned: amazon.aws 11.4.0 breaks the aws_ssm connection on RHEL/AL targets
+# (upstream https://github.com/ansible-collections/amazon.aws/issues/3032).
+# --force is needed in cli to override the copy bundled in the ansible package.
+# ansible-galaxy collection install amazon.aws:11.3.0 --force
+collections:
+  - name: amazon.aws
+    version: 11.3.0
+

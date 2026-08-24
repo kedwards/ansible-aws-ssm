@@ -1,0 +1,23 @@
+---
+- name: Ping test
+  ping:
+
+- name: Gather EC2 instance metadata via SSM
+  amazon.aws.ec2_metadata_facts:
+
+- name: Report connection success
+  debug:
+    msg:
+      - "SSM connection OK — {{ inventory_hostname }}"
+      - "Name:       {{ ec2_tags.Name | default('N/A') }}"
+      - "Instance ID: {{ ansible_ec2_instance_id | default('N/A') }}"
+      - "Region:     {{ ansible_ec2_placement_region | default('N/A') }}"
+      - "AZ:         {{ ansible_ec2_placement_availability_zone | default('N/A') }}"
+
+- name: Run a simple command to verify SSM exec works
+  command: "whoami"
+  register: whoami_out
+
+- name: Show whoami result
+  debug:
+    msg: "SSM executed command as user: {{ whoami_out.stdout }}"

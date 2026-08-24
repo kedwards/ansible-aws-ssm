@@ -1,0 +1,13 @@
+---
+- name: Test SSM connectivity to all instances
+  hosts: ssm_hosts
+  gather_facts: yes
+  become: yes
+
+  roles:
+    - role: ssm-connect-test
+
+  post_tasks:
+    - name: Show per-host SSM status
+      debug:
+        msg: "{{ inventory_hostname }} | ssm_connectivity=OK | user={{ whoami_out.stdout | default('unknown') }}"
